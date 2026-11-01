@@ -21,3 +21,4 @@
 !/git
 
 *.log
+*.lock
