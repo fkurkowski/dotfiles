@@ -52,7 +52,9 @@ o.bind("SUPER + SHIFT + V", "Vercel", { webapp = "https://vercel.com" })
 
 o.bind("SUPER + SHIFT + L", "Linear", { webapp = "https://linear.app" })
 
-o.bind("SUPER + CTRL + ALT + A", "Agent usage panel", "omarchy-shell shell toggle omarchy.agents")
+-- Swap with Omarchy's default (was: Super+Ctrl+A → Audio).
+o.rebind("SUPER + CTRL + A", "Agent usage panel", "omarchy-shell shell toggle omarchy.agents")
+o.bind("SUPER + CTRL + ALT + A", "Audio", { panel = "omarchy.audio" })
 hl.unbind("SUPER + SHIFT + P")
 hl.unbind("SUPER + SHIFT + W")
 hl.unbind("SUPER + SHIFT + B")
