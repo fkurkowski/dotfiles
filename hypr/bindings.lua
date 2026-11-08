@@ -38,7 +38,7 @@ hl.unbind("SUPER + SHIFT + C")
 o.bind("SUPER + SHIFT + C", "Google Calendar", { webapp = "https://calendar.google.com", focus = true })
 
 hl.unbind("SUPER + SHIFT + A")
-o.bind("SUPER + SHIFT + A", "Claude", { webapp = "https://claude.ai" })
+o.bind("SUPER + SHIFT + A", "Claude", { launch = "claude-desktop" })
 
 hl.unbind("SUPER + SHIFT + ALT + A")
 o.bind("SUPER + SHIFT + ALT + A", "Grok Bot", "grok-bot")
