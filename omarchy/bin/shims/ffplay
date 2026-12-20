@@ -1,0 +1,22 @@
+#!/bin/bash
+
+# ffplay wrapper for Omarchy's webcam overlay.
+#
+# ffplay only makes its window resizable when it has a border, so the
+# -noborder that omarchy-capture-screenrecording passes locks the overlay at
+# the camera picture's size: the WebcamOverlay window rules, --webcam-size and
+# omarchy-capture-webcam-resize (Super+Alt+[ / ]) then have no effect.
+# Dropping -noborder for the WebcamOverlay window lets them all work.
+# Every other ffplay call passes through untouched.
+#
+# Enabled by prepending this folder to PATH, see ../screenrecording-with-webcam.
+
+if [[ " $* " == *" -window_title WebcamOverlay "* ]]; then
+  args=()
+  for arg in "$@"; do
+    [[ $arg == -noborder ]] || args+=("$arg")
+  done
+  set -- "${args[@]}"
+fi
+
+exec /usr/bin/ffplay "$@"
